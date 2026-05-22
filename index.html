@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Sovereign TV</title>
+    <style>
+        body { background: #000; margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        iframe { width: 100vw; height: 100vh; border: none; }
+    </style>
+</head>
+<body>
+    <iframe id="tv" src="" allowfullscreen></iframe>
+    <script>
+        // Replace these URLs with the embed links for your curated content
+        const channels = [
+            'https://www.youtube.com/embed/VIDEO_ID_1?autoplay=1',
+            'https://www.youtube.com/embed/VIDEO_ID_2?autoplay=1',
+            'https://www.youtube.com/embed/VIDEO_ID_3?autoplay=1'
+        ];
+        let current = 0;
+        const player = document.getElementById('tv');
+
+        function updateChannel(direction) {
+            current = (current + direction + channels.length) % channels.length;
+            player.src = channels[current];
+        }
+
+        // Arrow keys
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight') updateChannel(1);
+            if(e.key === 'ArrowLeft') updateChannel(-1);
+        });
+
+        // Click for next, Right Click for previous
+        document.addEventListener('click', () => updateChannel(1));
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            updateChannel(-1);
+        });
+
+        player.src = channels[0];
+    </script>
+</body>
+</html>
